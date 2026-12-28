@@ -1,40 +1,443 @@
-<head>   
-<body>   
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZONE | Information &amp; Overview</title>
+  <style>
+    :root {
+      --bg-dark: #090d16;
+      --bg-card: rgba(17, 24, 39, 0.8);
+      --accent: #38bdf8;
+      --accent-purple: #818cf8;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: rgba(56, 189, 248, 0.22);
+    }
 
-<title> HARIN'S PAGE </title>   
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
 
-<h1> WHO AM I </h1>    
+    html {
+      scroll-behavior: smooth;
+    }
 
-Hi, I am HARIN founder of the  "EMERGING BUILDERS"
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
 
-<h2> ADDRESS OF THE COMPANY  </h2>
+    /* Dynamic Moving Background Canvas */
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 18% 22%, rgba(56, 189, 248, 0.1), transparent 42%),
+        radial-gradient(circle at 82% 78%, rgba(129, 140, 248, 0.1), transparent 42%),
+        #090d16;
+    }
 
-Chennai, 2nd street, last cut - 236452
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(9, 13, 22, 0.78);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
 
-<h3> SERVICES OFFERED </h3>
+    nav {
+      max-width: 1150px;
+      margin: auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
 
---> Interview Guidance
---> Resume Building
---> Free online classes ( with AI-INTEGRATED)
---> Aptitude Skill Trainings
---> Soft Skill Tranings 
---> 24/7 -- Guidance
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: 3px;
+      color: var(--text-main);
+      text-decoration: none;
+    }
 
-<h4> OUR MOTIVES </h4>
+    .logo span {
+      color: var(--accent);
+    }
 
-Train with US -- Learn with US -- Lead with US 
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+      flex-wrap: wrap;
+    }
 
-<h5> DETAILS </h5>
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
 
-S.R.M.HARINNETHRAN,
-FOUNDER,
-harinnethransrm@gmail.com,
-7904536234.
+    .nav-links a:hover {
+      color: var(--accent);
+    }
 
-<h6> OUR WEBSITE </h6>
+    /* Layout */
+    section {
+      max-width: 1150px;
+      margin: auto;
+      padding: 4.5rem 1.5rem;
+    }
 
-embr@org.in
+    .hero {
+      padding-top: 6rem;
+      padding-bottom: 4rem;
+      text-align: center;
+    }
 
+    .badge {
+      display: inline-block;
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
 
-</body>   
-</html>  
+    .hero h1 {
+      font-size: clamp(2.3rem, 5vw, 3.9rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 span,
+    .section-head h2 span {
+      background: linear-gradient(135deg, var(--accent), var(--accent-purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      max-width: 720px;
+      margin: 0 auto;
+      color: var(--text-muted);
+      font-size: 1.1rem;
+    }
+
+    .section-head {
+      max-width: 700px;
+      margin: 0 auto 2.5rem;
+      text-align: center;
+    }
+
+    .section-head h2 {
+      font-size: 2.1rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, 0.55);
+    }
+
+    .card-tag {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    /* Founder / About Layout */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 1.75rem;
+      align-items: start;
+    }
+
+    .founder-meta {
+      list-style: none;
+      margin-top: 1.25rem;
+      display: grid;
+      gap: 0.65rem;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .founder-meta strong {
+      color: var(--text-main);
+    }
+
+    .founder-meta a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .founder-meta a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: rgba(9, 13, 22, 0.78);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 860px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        gap: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Dynamic Moving Background -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Navigation -->
+  <header>
+    <nav>
+      <a href="#top" class="logo">ZONE<span>.</span></a>
+      <div class="nav-links">
+        <a href="#offerings">Core Offerings</a>
+        <a href="#motives">Our Motives</a>
+        <a href="#about">About</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero Introduction -->
+  <section id="top" class="hero">
+    <div class="badge">Company Overview</div>
+    <h1>Inside <span>ZONE</span>: Practical AI &amp; Systems</h1>
+    <p>
+      ZONE teaches artificial intelligence, AI integration, AI automation, and visual automation
+      flowcharts—helping students, developers, and businesses turn complex ideas into reliable systems.
+    </p>
+  </section>
+
+  <!-- Core Offerings -->
+  <section id="offerings">
+    <div class="section-head">
+      <h2>Core <span>Offerings</span></h2>
+      <p>Hands-on tracks built around architecture, reliability, and real-world execution.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-tag">01 • Foundations</div>
+        <h3>Artificial Intelligence</h3>
+        <p>Practical model literacy, prompt specifications, structured outputs, and evaluation habits without fluff.</p>
+      </div>
+      <div class="card">
+        <div class="card-tag">02 • Connectivity</div>
+        <h3>AI Integration</h3>
+        <p>Wire LLMs, APIs, webhooks, and databases into web apps and internal tools with clean error handling.</p>
+      </div>
+      <div class="card">
+        <div class="card-tag">03 • Execution</div>
+        <h3>AI Automation</h3>
+        <p>Automate repetitive intake, routing, reporting, and multi-step pipelines with human-in-the-loop safety.</p>
+      </div>
+      <div class="card">
+        <div class="card-tag">04 • Blueprinting</div>
+        <h3>Automation Flowcharts</h3>
+        <p>Map triggers, branching gates, retries, and fallback paths visually before shipping production workflows.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Motives -->
+  <section id="motives">
+    <div class="section-head">
+      <h2>Our <span>Motives</span></h2>
+      <p>Why ZONE exists and the standards we hold every workflow to.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-tag">Motive 01</div>
+        <h3>Architecture Before Hype</h3>
+        <p>Encourage builders to design clear state transitions and failure paths instead of fragile one-off demos.</p>
+      </div>
+      <div class="card">
+        <div class="card-tag">Motive 02</div>
+        <h3>Accessible Technical Mastery</h3>
+        <p>Bridge classroom theory and production engineering so students and small teams can ship faster.</p>
+      </div>
+      <div class="card">
+        <div class="card-tag">Motive 03</div>
+        <h3>Compounding Leverage</h3>
+        <p>Replace manual bottlenecks with documented, auditable automations that scale across projects.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- About & Founder Details -->
+  <section id="about">
+    <div class="section-head">
+      <h2>About <span>ZONE</span></h2>
+      <p>Built from real-world engineering, community leadership, and hands-on experimentation.</p>
+    </div>
+    <div class="about-grid">
+      <div class="card">
+        <div class="card-tag">Company Story</div>
+        <h3>Turning Systems Thinking Into Shipped Work</h3>
+        <p>
+          ZONE started with a straightforward goal: make AI integration and workflow automation
+          tangible. Instead of treating AI as a black box, our curriculum emphasizes clear
+          flowcharts, API contracts, and repeatable operational habits.
+        </p>
+      </div>
+      <div class="card">
+        <div class="card-tag">Founder Profile</div>
+        <h3>HARINNETHRAN S R M</h3>
+        <p>
+          Founder &amp; Builder behind ZONE—combining AI &amp; Data Science training, IoT/hardware
+          experience, and developer community leadership.
+        </p>
+        <ul class="founder-meta">
+          <li><strong>Education:</strong> B.Tech AI&amp;DS (Muthayammal Engineering College) &amp; BS Data Science (IIT Madras)</li>
+          <li><strong>Base:</strong> Salem District, Tamil Nadu, India</li>
+          <li><strong>Focus:</strong> Real-time software, AI agents, automation systems, and hardware/IoT</li>
+          <li><strong>LinkedIn:</strong> <a href="https://linkedin.com/in/srmharinnethran2007" target="_blank" rel="noopener noreferrer">linkedin.com/in/srmharinnethran2007</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 <strong>ZONE</strong>. Founded by HARINNETHRAN S R M. • AI • Integration • Automation • Flowcharts</p>
+  </footer>
+
+  <!-- Dynamic Neural Network Background -->
+  <script>
+    const canvas = document.getElementById('bg-canvas');
+    const ctx = canvas.getContext('2d');
+    let width, height, particles;
+    const PARTICLE_COUNT = 75;
+    const MAX_DISTANCE = 140;
+
+    function resize() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * width;
+        this.y = Math.random() * height;
+        this.vx = (Math.random() - 0.5) * 0.65;
+        this.vy = (Math.random() - 0.5) * 0.65;
+        this.radius = Math.random() * 2 + 1;
+      }
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        if (this.x < 0 || this.x > width) this.vx *= -1;
+        if (this.y < 0 || this.y > height) this.vy *= -1;
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.75)';
+        ctx.fill();
+      }
+    }
+
+    function init() {
+      resize();
+      particles = Array.from({ length: PARTICLE_COUNT }, () => new Particle());
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+      for (let i = 0; i < particles.length; i++) {
+        particles[i].update();
+        particles[i].draw();
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < MAX_DISTANCE) {
+            ctx.beginPath();
+            ctx.strokeStyle = `rgba(129, 140, 248, ${0.28 * (1 - dist / MAX_DISTANCE)})`;
+            ctx.lineWidth = 1;
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(animate);
+    }
+
+    window.addEventListener('resize', init);
+    init();
+    animate();
+  </script>
+</body>
+</html>
